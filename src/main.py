@@ -1,19 +1,20 @@
 import logging
 from typing import List, Dict, Optional
+from pathlib import Path
 
-from controllers import agents
 from controllers.agents import AgentsController
 from controllers.rules import RulesController
 from controllers.skills import SkillsController
 from core.server import Server
 from schemas.knowledge_config import KnowledgeItemConfigSchema
+from schemas.server_config import ServerData
 from services.config_server import ConfigServerService
 from services.knowledge import KnowledgeService
 
 
 config_service: ConfigServerService = ConfigServerService()
 
-server_data = config_service.get_server_data()
+server_data: ServerData = config_service.get_server_data()
 
 server: Server = Server(
     name=server_data["name"],
@@ -22,7 +23,7 @@ server: Server = Server(
     transport=server_data["transport"],
 )
 
-knowledge_base_dir = config_service.get_knowledge_base_dir()
+knowledge_base_dir: Path = config_service.get_knowledge_base_dir()
 
 permissions: Dict[str, bool] = {
     "rules": config_service.is_knowledge_enabled("rules"),

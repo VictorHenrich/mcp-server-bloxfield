@@ -20,10 +20,13 @@ class Server(FastMCP):
 
         super().__init__(name=name, host=self.__host, port=self.__port)
 
-    def register_tool(self, enabled: bool = True) -> None:
+    def register_tool(
+        self,
+        enabled: bool = True,
+    ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         def wrapper(func: Callable[..., Any]) -> Callable[..., Any]:
             if enabled:
-                super().register_tool(func)
+                self.tool()(func)
 
             return func
 
