@@ -19,3 +19,7 @@ knowledge:
   agents:
     path: agents.yml
     enabled: true
+
+  project_specifications:
+    path: project_specs
+    enabled: true

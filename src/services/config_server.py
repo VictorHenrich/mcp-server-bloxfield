@@ -38,6 +38,14 @@ class ConfigServerService:
 
         return path.resolve()
 
+    def get_project_specifications_dir(self) -> Path:
+        path: Path = (
+            self.get_knowledge_base_dir()
+            / self.__server_config["knowledge"]["project_specifications"]["path"]
+        )
+
+        return path.resolve()
+
     def get_server_data(self) -> ServerData:
         return self.__server_config["server"]
 

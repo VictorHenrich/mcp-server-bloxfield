@@ -19,6 +19,7 @@ class KnowledgeData(TypedDict):
     rules: KnowledgeDataItem
     skills: KnowledgeDataItem
     agents: KnowledgeDataItem
+    project_specifications: KnowledgeDataItem
 
 
 class ServerConfigSchema(TypedDict):
@@ -26,4 +27,4 @@ class ServerConfigSchema(TypedDict):
     knowledge: KnowledgeData
 
 
-KnowledgeName = Literal["rules", "skills", "agents"]
+KnowledgeName = Literal["rules", "skills", "agents", "project_specifications"]

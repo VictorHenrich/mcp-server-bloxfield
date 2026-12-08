@@ -1,6 +1,6 @@
 # Roblox FPS MCP Server
 
-Servidor MCP em Python para disponibilizar rules, skills e agents de um projeto Roblox. O conteudo descreve praticas para um FPS multiplayer original, com combate em equipe, classes e objetivos.
+Servidor MCP em Python para disponibilizar rules, skills, agents e especificacoes em Markdown de projetos Roblox.
 
 ## Requisitos
 
@@ -55,7 +55,7 @@ Para usar outro arquivo de configuracao:
 - PowerShell: `$env:SERVER_CONFIG_PATH = "C:\caminho\server.yml"`
 - Linux/macOS: `export SERVER_CONFIG_PATH="/caminho/server.yml"`
 
-Os caminhos de rules, skills e agents sao relativos ao diretorio do arquivo `server.yml`. Os arquivos de conhecimento ficam sob `knowledge/`; os metadados e seus caminhos sao definidos em `config/rules.yml`, `config/skills.yml` e `config/agents.yml`.
+Os caminhos dos catalogos de rules, skills e agents sao relativos ao diretorio do arquivo `server.yml`. Os documentos ficam sob o diretorio `knowledge.base_directory`. O caminho de cada categoria e seu estado habilitado sao configurados em `server.yml`; os metadados de rules, skills e agents ficam em `config/rules.yml`, `config/skills.yml` e `config/agents.yml`.
 
 ## Tools MCP
 
@@ -69,14 +69,31 @@ As categorias habilitadas em `server.yml` registram estes tools:
 | `load_skill` | Carrega o Markdown de uma skill pelo ID |
 | `search_agents` | Busca agents por texto e estado habilitado |
 | `load_agent` | Carrega o Markdown de um agent pelo ID |
+| `create_project_specification` | Cria uma especificacao Markdown com metadados |
+| `read_project_specification` | Le uma especificacao por projeto, categoria e ID |
+| `search_project_specifications` | Pesquisa especificacoes por conteudo e metadados |
 
 Com a configuracao padrao, conecte o cliente MCP ao servidor HTTP em `http://127.0.0.1:8000/mcp`.
+
+## Especificacoes de projeto
+
+As especificacoes sao criadas sob `<knowledge.base_directory>/<knowledge.project_specifications.path>/<project_id>/<category>/<specification_id>.md`. O servidor cria as pastas quando necessario. Configure o caminho e habilite ou desabilite esse recurso em `knowledge.project_specifications` no `server.yml`. IDs de projeto e documento aceitam letras minusculas, numeros e hifens. As categorias aceitas sao `overview`, `specifications`, `systems`, `architecture`, `decisions` e `tasks`; os status aceitos sao `draft`, `active`, `planned`, `accepted` e `deprecated`.
+
+Use `create_project_specification` para fornecer o ID do projeto, categoria, ID e nome do documento, conteudo Markdown e metadados opcionais (`version`, `status`, `tags`, `dependencies`). A criacao nao sobrescreve arquivos: IDs devem ser unicos dentro do projeto e categoria. Use `search_project_specifications` para localizar documentos e `read_project_specification` para ler o documento e seus metadados.
+
+O documento tambem fica disponivel como resource MCP em `project-spec://{project_id}/{category}/{specification_id}`. As especificacoes sao carregadas sob demanda, nao durante a inicializacao do servidor.
+
+Para executar os testes da camada de especificacoes:
+
+```sh
+python -m unittest discover -s src
+```
 
 ## Estrutura
 
 ```text
 config/       Configuracao do servidor e catalogos YAML
-knowledge/    Markdown de rules, skills e agents
+knowledge/    Markdown compartilhado e especificacoes criadas por projeto
 src/          Servidor MCP, controllers, schemas e services
 run.bat       Inicializacao automatizada para Windows
 run.sh        Inicializacao automatizada para Linux/macOS
