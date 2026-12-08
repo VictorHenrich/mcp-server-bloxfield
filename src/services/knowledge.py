@@ -1,8 +1,7 @@
-from typing import List, Dict, Any, Optional
+from typing import List, Optional
 from pathlib import Path
 
 from schemas.knowledge_config import KnowledgeItemConfigSchema
-
 
 
 class KnowledgeService:
@@ -11,31 +10,53 @@ class KnowledgeService:
 
         self.__knowledge_base_dir: Path = Path(knowledge_base_dir)
 
-    def __apply_filters(
-        self,
-        item: KnowledgeItemConfigSchema,
-        filters: Dict[str, Any]
-    ) -> Optional[KnowledgeItemConfigSchema]:
-        enabled: Optional[bool] = filters.get("enabled")
-
-        if enabled is not None and item["enabled"] != enabled:
-            return
-        
-        return item
-                
     def get_item(
-        self, 
+        self,
         id: str,
-        **filters: Any
+        enabled: Optional[bool] = True,
     ) -> KnowledgeItemConfigSchema:
         for item in self.__knowledge_items:
-            if item["id"] == id:
-                return self.__apply_filters(item, filters)
+            if item["id"] == id and (enabled is None or item["enabled"] == enabled):
+                return item
 
-        raise Exception("item not found!")
+        raise LookupError(f"Knowledge item not found: {id}")
+
+    def search_items(
+        self,
+        query: str = "",
+        enabled: Optional[bool] = True,
+    ) -> List[KnowledgeItemConfigSchema]:
+        normalized_query: str = query.casefold().strip()
+        results: List[KnowledgeItemConfigSchema] = []
+
+        for item in self.__knowledge_items:
+            if enabled is not None and item["enabled"] != enabled:
+                continue
+
+            searchable_values = [
+                value
+                for value in item.values()
+                if isinstance(value, str)
+            ]
+            
+            searchable_values.extend(
+                value
+                for values in item.values()
+                if isinstance(values, list)
+                for value in values
+                if isinstance(value, str)
+            )
+
+            if not normalized_query or any(
+                normalized_query in value.casefold()
+                for value in searchable_values
+            ):
+                results.append(item)
+
+        return results
 
     def load_item(self, item: KnowledgeItemConfigSchema) -> str:
         filename: Path = self.__knowledge_base_dir / item["file"]
 
-        with filename.open(mode="r") as file:
+        with filename.open(mode="r", encoding="utf-8") as file:
             return file.read()

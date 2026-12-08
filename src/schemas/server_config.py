@@ -1,10 +1,12 @@
-from typing import TypedDict
+from typing import Literal, TypedDict
 
 
 class ServerData(TypedDict):
     name: str
     version: str
     transport: str
+    host: str
+    port: int
 
 class KnowledgeDataItem(TypedDict):
     path: str
@@ -21,3 +23,6 @@ class KnowledgeData(TypedDict):
 class ServerConfigSchema(TypedDict):
     server: ServerData
     knowledge: KnowledgeData
+
+
+KnowledgeName = Literal["rules", "skills", "agents"]

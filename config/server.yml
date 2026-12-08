@@ -6,16 +6,16 @@ server:
   port: 8000
 
 knowledge:
-  base_directory: knowledge
+  base_directory: ../knowledge
 
   rules:
-    path: config/rules.yml
+    path: rules.yml
     enabled: true
 
   skills:
-    path: config/skills.yml
+    path: skills.yml
     enabled: true
 
   agents:
-    path: config/agents.yml
+    path: agents.yml
     enabled: true

@@ -1,11 +1,11 @@
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Union
 import yaml
 
 
 class YMLLoader:
     @staticmethod
-    def load(filename: str) -> Dict[str, Any]:
+    def load(filename: Union[str, Path]) -> Dict[str, Any]:
         file_path: Path = Path(filename).resolve()
         
         if not file_path.is_file():
