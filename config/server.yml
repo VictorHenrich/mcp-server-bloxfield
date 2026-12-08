@@ -1,0 +1,21 @@
+server:
+  name: roblox-ai-mcp
+  version: "1.0.0"
+  transport: streamable-http
+  host: 127.0.0.1
+  port: 8000
+
+knowledge:
+  base_directory: knowledge
+
+  rules:
+    path: config/rules.yml
+    enabled: true
+
+  skills:
+    path: config/skills.yml
+    enabled: true
+
+  agents:
+    path: config/agents.yml
+    enabled: true

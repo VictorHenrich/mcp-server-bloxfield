@@ -1,0 +1,56 @@
+version: "1.0"
+
+agents:
+  - id: architect
+    name: Software Architect
+    description: Especialista em arquitetura Roblox.
+    file: agents/architect.md
+    enabled: true
+
+    skills:
+      - weapon-development
+      - multiplayer
+
+    rules:
+      - architecture
+      - luau-strict
+
+    capabilities:
+      - analyze_architecture
+      - design_systems
+
+  - id: developer
+    name: Luau Developer
+    description: Especialista em implementação Luau.
+    file: agents/developer.md
+    enabled: true
+
+    skills:
+      - weapon-development
+      - recoil-system
+
+    rules:
+      - luau-strict
+      - server-authority
+
+    capabilities:
+      - create_scripts
+      - modify_scripts
+      - refactor_code
+
+  - id: reviewer
+    name: Code Reviewer
+    description: Especialista em revisão de código.
+    file: agents/reviewer.md
+    enabled: true
+
+    skills:
+      - weapon-development
+
+    rules:
+      - luau-strict
+      - server-authority
+
+    capabilities:
+      - review_code
+      - identify_bugs

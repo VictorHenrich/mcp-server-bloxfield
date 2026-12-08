@@ -1,0 +1,28 @@
+version: "1.0"
+
+skills:
+  - id: weapon-development
+    name: Weapon Development
+    description: Desenvolvimento de sistemas de armas FPS.
+    file: skills/weapons/SKILL.md
+    enabled: true
+    dependencies:
+      - luau-strict
+      - server-authority
+    tags:
+      - weapons
+      - fps
+      - gameplay
+
+  - id: recoil-system
+    name: Weapon Recoil
+    description: Implementação de recuo realista.
+    file: skills/weapons/recoil.md
+    enabled: true
+    dependencies:
+      - weapon-development
+
+    tags:
+      - recoil
+      - camera
+      - weapons

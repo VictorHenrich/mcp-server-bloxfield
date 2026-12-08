@@ -1,0 +1,31 @@
+version: "1.0"
+
+rules:
+  - id: luau-strict
+    name: Luau Strict
+    description: Utilizar tipagem estrita no desenvolvimento.
+    file: rules/luau.md
+    priority: critical
+    enabled: true
+    tags:
+      - luau
+      - typing
+
+  - id: server-authority
+    name: Server Authority
+    description: O servidor deve validar operações críticas.
+    file: rules/security.md
+    priority: critical
+    enabled: true
+    tags:
+      - security
+      - multiplayer
+
+  - id: architecture
+    name: Architecture
+    description: Padronização arquitetural.
+    file: rules/architecture.md
+    priority: high
+    enabled: true
+    tags:
+      - architecture
