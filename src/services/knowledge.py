@@ -5,7 +5,9 @@ from schemas.knowledge_config import KnowledgeItemConfigSchema
 
 
 class KnowledgeService:
-    def __init__(self, knowledge_items: List[KnowledgeItemConfigSchema], knowledge_base_dir: Path):
+    def __init__(
+        self, knowledge_items: List[KnowledgeItemConfigSchema], knowledge_base_dir: Path
+    ):
         self.__knowledge_items: List[KnowledgeItemConfigSchema] = knowledge_items
 
         self.__knowledge_base_dir: Path = Path(knowledge_base_dir)
@@ -34,11 +36,9 @@ class KnowledgeService:
                 continue
 
             searchable_values = [
-                value
-                for value in item.values()
-                if isinstance(value, str)
+                value for value in item.values() if isinstance(value, str)
             ]
-            
+
             searchable_values.extend(
                 value
                 for values in item.values()
@@ -48,8 +48,7 @@ class KnowledgeService:
             )
 
             if not normalized_query or any(
-                normalized_query in value.casefold()
-                for value in searchable_values
+                normalized_query in value.casefold() for value in searchable_values
             ):
                 results.append(item)
 

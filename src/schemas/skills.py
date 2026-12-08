@@ -6,5 +6,6 @@ class SkillItemConfigData(KnowledgeItemConfigSchema):
     dependencies: List[str]
     tags: List[str]
 
+
 class SkillsConfigSchema(TypedDict):
     skills: List[SkillItemConfigData]

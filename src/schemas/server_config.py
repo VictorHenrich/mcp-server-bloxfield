@@ -8,6 +8,7 @@ class ServerData(TypedDict):
     host: str
     port: int
 
+
 class KnowledgeDataItem(TypedDict):
     path: str
     enabled: bool

@@ -5,13 +5,7 @@ import logging
 
 
 class Server(FastMCP):
-    def __init__(
-        self, 
-        name: str,
-        host: str,
-        port: int,
-        transport: str
-    ) -> None:
+    def __init__(self, name: str, host: str, port: int, transport: str) -> None:
         self.__host: str = host
 
         self.__port: int = port

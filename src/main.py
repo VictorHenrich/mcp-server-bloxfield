@@ -11,7 +11,6 @@ from schemas.server_config import ServerData
 from services.config_server import ConfigServerService
 from services.knowledge import KnowledgeService
 
-
 config_service: ConfigServerService = ConfigServerService()
 
 server_data: ServerData = config_service.get_server_data()
@@ -31,6 +30,7 @@ permissions: Dict[str, bool] = {
     "agents": config_service.is_knowledge_enabled("agents"),
 }
 
+
 @server.register_tool(enabled=permissions["rules"])
 def search_rules(
     query: str = "",
@@ -44,6 +44,7 @@ def search_rules(
     )
     return rules.search(query=query, enabled=enabled)
 
+
 @server.register_tool(enabled=permissions["rules"])
 def load_rule(id: str) -> str:
     rules = RulesController(
@@ -53,6 +54,7 @@ def load_rule(id: str) -> str:
         )
     )
     return rules.load(id)
+
 
 @server.register_tool(enabled=permissions["skills"])
 def search_skills(
@@ -67,6 +69,7 @@ def search_skills(
     )
     return skills.search(query=query, enabled=enabled)
 
+
 @server.register_tool(enabled=permissions["skills"])
 def load_skill(id: str) -> str:
     skills = SkillsController(
@@ -76,6 +79,7 @@ def load_skill(id: str) -> str:
         )
     )
     return skills.load(id)
+
 
 @server.register_tool(enabled=permissions["agents"])
 def search_agents(
@@ -91,6 +95,7 @@ def search_agents(
 
     return agents.search(query=query, enabled=enabled)
 
+
 @server.register_tool(enabled=permissions["agents"])
 def load_agent(id: str) -> str:
     agents = AgentsController(
@@ -101,7 +106,8 @@ def load_agent(id: str) -> str:
     )
     return agents.load(id)
 
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    
+
     server.start()

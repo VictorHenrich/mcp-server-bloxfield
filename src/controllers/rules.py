@@ -17,5 +17,5 @@ class RulesController:
 
     def load(self, id: str) -> str:
         item: KnowledgeItemConfigSchema = self.__knowledge_service.get_item(id)
-        
+
         return self.__knowledge_service.load_item(item)

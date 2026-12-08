@@ -11,23 +11,30 @@ import settings
 
 
 class ConfigServerService:
-    def __init__(self, server_config_path: Path = Path(settings.SERVER_CONFIG_PATH)) -> None:
+    def __init__(
+        self, server_config_path: Path = Path(settings.SERVER_CONFIG_PATH)
+    ) -> None:
         self.__server_config_path: Path = server_config_path.resolve()
-        
-        self.__server_config: ServerConfigSchema = YMLLoader.load(self.__server_config_path)
+
+        self.__server_config: ServerConfigSchema = YMLLoader.load(
+            self.__server_config_path
+        )
 
     def __load_knowledge_config(self, knowledge_name: KnowledgeName) -> Dict[str, Any]:
         config: KnowledgeDataItem = self.__server_config["knowledge"][knowledge_name]
-        
+
         if not config["enabled"]:
             raise RuntimeError(f"Knowledge category is disabled: {knowledge_name}")
 
         path: Path = self.__server_config_path.parent / config["path"]
-        
+
         return YMLLoader.load(path)
 
     def get_knowledge_base_dir(self) -> Path:
-        path: Path = self.__server_config_path.parent / self.__server_config["knowledge"]["base_directory"]
+        path: Path = (
+            self.__server_config_path.parent
+            / self.__server_config["knowledge"]["base_directory"]
+        )
 
         return path.resolve()
 
