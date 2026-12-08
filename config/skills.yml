@@ -3,20 +3,29 @@ version: "1.0"
 skills:
   - id: weapon-development
     name: Weapon Development
-    description: Desenvolvimento de sistemas de armas FPS.
+    description: Implementacao de armas ficticias e sistemas de combate para FPS Roblox.
     file: skills/weapons/SKILL.md
     enabled: true
-    dependencies:
-      - luau-strict
-      - server-authority
+    dependencies: []
     tags:
       - weapons
       - fps
       - gameplay
 
+  - id: multiplayer
+    name: Multiplayer Systems
+    description: Sistemas multiplayer autoritativos, replicacao e objetivos para Roblox.
+    file: skills/multiplayer/SKILL.md
+    enabled: true
+    dependencies: []
+    tags:
+      - networking
+      - multiplayer
+      - replication
+
   - id: recoil-system
     name: Weapon Recoil
-    description: Implementação de recuo realista.
+    description: Recuo de camera ficticio, ajustavel e focado no equilibrio do jogo.
     file: skills/weapons/recoil.md
     enabled: true
     dependencies:
