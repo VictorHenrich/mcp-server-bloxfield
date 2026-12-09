@@ -1,10 +1,10 @@
 from typing import Any, Callable
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import logging
 
 
-class Server(FastMCP):
+class Server(MCPServer):
     def __init__(self, name: str, host: str, port: int, transport: str) -> None:
         self.__host: str = host
 
@@ -12,7 +12,7 @@ class Server(FastMCP):
 
         self.__transport: str = transport
 
-        super().__init__(name=name, host=self.__host, port=self.__port)
+        super().__init__(name)
 
     def register_tool(
         self,
@@ -35,4 +35,8 @@ class Server(FastMCP):
             self.__port,
         )
 
-        self.run(transport=self.__transport)
+        self.run(
+            transport=self.__transport,
+            host=self.__host,
+            port=self.__port,
+        )

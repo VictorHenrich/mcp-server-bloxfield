@@ -51,6 +51,8 @@ def search_rules(
     query: str = "",
     enabled: Optional[bool] = True,
 ) -> List[KnowledgeItemConfigSchema]:
+    """Search rules by text and enabled state."""
+
     rules = RulesController(
         KnowledgeService(
             config_service.load_rules_config()["rules"],
@@ -62,6 +64,8 @@ def search_rules(
 
 @server.register_tool(enabled=permissions["rules"])
 def load_rule(id: str) -> str:
+    """Load a rule by its ID."""
+
     rules = RulesController(
         KnowledgeService(
             config_service.load_rules_config()["rules"],
@@ -76,6 +80,8 @@ def search_skills(
     query: str = "",
     enabled: Optional[bool] = True,
 ) -> List[KnowledgeItemConfigSchema]:
+    """Search skills by text and enabled state."""
+
     skills = SkillsController(
         KnowledgeService(
             config_service.load_skills_config()["skills"],
@@ -87,6 +93,8 @@ def search_skills(
 
 @server.register_tool(enabled=permissions["skills"])
 def load_skill(id: str) -> str:
+    """Load a skill by its ID."""
+
     skills = SkillsController(
         KnowledgeService(
             config_service.load_skills_config()["skills"],
@@ -101,6 +109,8 @@ def search_agents(
     query: str = "",
     enabled: Optional[bool] = True,
 ) -> List[KnowledgeItemConfigSchema]:
+    """Search agents by text and enabled state."""
+
     agents = AgentsController(
         KnowledgeService(
             config_service.load_agents_config()["agents"],
@@ -113,6 +123,8 @@ def search_agents(
 
 @server.register_tool(enabled=permissions["agents"])
 def load_agent(id: str) -> str:
+    """Load an agent by its ID."""
+
     agents = AgentsController(
         KnowledgeService(
             config_service.load_agents_config()["agents"],
@@ -135,6 +147,7 @@ def create_project_specification(
     dependencies: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Create a Markdown project specification without replacing existing files."""
+
     return project_specifications_controller.create(
         project_id=project_id,
         category=category,
@@ -155,6 +168,7 @@ def read_project_specification(
     specification_id: str,
 ) -> ProjectSpecificationDocument:
     """Read a project specification by project, category and ID."""
+
     return project_specifications_controller.read(
         project_id=project_id,
         category=category,
@@ -172,6 +186,7 @@ def search_project_specifications(
     limit: int = 20,
 ) -> List[ProjectSpecificationSearchResult]:
     """Search specifications by content and metadata."""
+
     return project_specifications_controller.search(
         project_id=project_id,
         query=query,
@@ -188,6 +203,7 @@ def project_specification_resource(
     specification_id: str,
 ) -> str:
     """Expose a project specification as an MCP resource."""
+
     specification: ProjectSpecificationDocument = (
         project_specifications_controller.read(
             project_id=project_id,
